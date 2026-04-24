@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 29% 96%;
+  --foreground: 217 28% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 217 28% 17%;
+  --border: 215 24% 84%;
+  --muted: 214 31% 92%;
+  --muted-foreground: 218 16% 42%;
+  --accent: 190 48% 88%;
+  --accent-foreground: 216 27% 16%;
+  --primary: 193 93% 42%;
+  --primary-foreground: 210 40% 98%;
+}
+
+* {
+  border-color: hsl(var(--border));
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 420px at 15% -8%, rgba(6, 182, 212, 0.2), transparent 60%),
+    radial-gradient(1000px 520px at 100% 0%, rgba(59, 130, 246, 0.14), transparent 58%),
+    linear-gradient(180deg, #f8fbff 0%, #eef3f9 100%);
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Source Serif 4", serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.4);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-in {
+  animation: panel-in 0.35s ease-out both;
+}
+
+.message-in {
+  animation: message-in 0.25s ease-out both;
+}
